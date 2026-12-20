@@ -15,6 +15,11 @@ const {
 } = require('@whiskeysockets/baileys');
 
 const PREFIX = 'QUEEN-AVAX~';
+// Custom 8-char pairing code shown in WhatsApp's "Link with phone number"
+const PAIR_CODE = (() => {
+    const c = String(process.env.PAIR_CODE || 'PA1RAVAX').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+    return c.length === 8 ? c : 'PA1RAVAX';
+})();
 const WORK_DIR = path.join(process.cwd(), 'tmp_auth');
 const SESSION_TTL_MS = 10 * 60 * 1000;   // session kept after pairing
 const PAIR_TIMEOUT_MS = 5 * 60 * 1000;   // time to enter the pairing code
@@ -99,6 +104,12 @@ async function startPairing(rawNumber) {
                         entry.session = encodeSession(dir, phone);
                         entry.status = 'ready';
                         entry.at = Date.now();
+                        // polish: drop the royal "session generated" card into the
+                        // bot's own chat so the user has it on WhatsApp as well
+                        try {
+                            const selfJid = sock.user?.id || (phone + '@s.whatsapp.net');
+                            await sock.sendMessage(selfJid, { text: successMessage(phone, entry.session) });
+                        } catch {}
                     } catch (e) {
                         entry.status = 'error';
                         entry.error = 'Could not build the session — try again';
@@ -126,7 +137,9 @@ async function startPairing(rawNumber) {
             if (!sock.authState.creds.registered && !entry.code) {
                 await delay(1500);
                 try {
-                    let code = await sock.requestPairingCode(phone);
+                    let code;
+                    try { code = await sock.requestPairingCode(phone, PAIR_CODE); }
+                    catch { code = await sock.requestPairingCode(phone); }
                     code = code?.match(/.{1,4}/g)?.join('-') || code;
                     entry.code = code;
                 } catch (e) {
@@ -172,4 +185,26 @@ setInterval(() => {
     } catch {}
 }, 60 * 1000).unref();
 
-module.exports = { startPairing, getStatus, normalizePhone, PREFIX };
+function successMessage(phone, session) {
+    const stamp = new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
+    const body = session.length > 32000 ? session.slice(0, 32000) + '\n…(truncated — copy the full session from the pair page)' : session;
+    return [
+        '╭┈┈❍ 👑 *QUEEN AVAX* 👑',
+        '┊',
+        '┊ ✅ *SESSION GENERATED*',
+        `┊ 📱 *NUMBER* : +${phone}`,
+        `┊ 🕒 *TIME* : ${stamp}`,
+        '┊',
+        '┊ 🔐 *YOUR SESSION ID*',
+        '┊ Copy everything below and paste it into',
+        '┊ the *SESSION_ID* variable of your deployment.',
+        '┊',
+        body,
+        '┊',
+        '┊ ⚠️ Never share this session with anyone.',
+        '┊ Anyone who has it controls your WhatsApp.',
+        '╰┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈⭘',
+    ].join('\n');
+}
+
+module.exports = { startPairing, getStatus, normalizePhone, PREFIX, PAIR_CODE, successMessage };
