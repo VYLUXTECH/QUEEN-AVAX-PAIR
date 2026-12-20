@@ -3,229 +3,261 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>QUEEN AVAX — Pair</title>
-<meta name="description" content="Pair your WhatsApp and get your QUEEN AVAX session ID in three quick steps." />
-<meta name="theme-color" content="#000000" />
+<title>QUEEN AVAX — Pair your WhatsApp</title>
+<meta name="description" content="Link your WhatsApp and get your QUEEN AVAX session ID in three quick steps." />
+<meta name="theme-color" content="#06040f" />
 <link rel="icon" href="/logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --lime:#a855f7;--lime-soft:rgba(168,85,247,.16);--lime-glow:rgba(168,85,247,.4);--on-lime:#fff;
-  --bg:#000;--card:#0a0a0a;--card2:#141414;--text:#fff;--text2:#a0a0a0;--text3:#555;
-  --border:#1f1f1f;--border2:#2c2c2c;--red:#ff3d3d;--green:#00ff88;
-  --r-lg:30px;--r-md:22px;--r-sm:16px;--pill:999px;
+  --bg:#06040f;--card:rgba(20,18,34,.72);--card2:#15121f;--border:rgba(255,255,255,.09);--border2:rgba(255,255,255,.16);
+  --text:#f5f3ff;--text2:#b3adcf;--text3:#7d76a0;
+  --a1:#7c3aed;--a2:#c084fc;--grad:linear-gradient(135deg,#6d28d9 0%,#a855f7 55%,#e879f9 100%);
+  --glow:rgba(168,85,247,.45);--green:#34d399;--red:#ff5c7a;
+  --r-lg:26px;--r-md:18px;--pill:999px;
 }
-html,body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent}
-.page{max-width:500px;margin:0 auto;padding:0 20px 60px}
-.topbar{display:flex;align-items:center;gap:8px;padding:18px 0 6px}
-.topbar-pill{display:flex;align-items:center;gap:12px;padding:6px 16px 6px 6px;background:var(--card);border-radius:var(--pill);border:1px solid var(--border);flex:1;min-width:0}
-.logo-wrap{width:40px;height:40px;border-radius:50%;background:var(--lime);flex-shrink:0;overflow:hidden;position:relative;box-shadow:0 4px 20px var(--lime-glow);animation:logoPulse 2.6s ease-in-out infinite}
-.logo-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-@keyframes logoPulse{0%,100%{box-shadow:0 4px 20px var(--lime-glow),0 0 0 0 var(--lime-glow)}50%{box-shadow:0 6px 30px var(--lime-glow),0 0 0 8px transparent}}
-.topbar-info{min-width:0;flex:1}
-.topbar-name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}
-.topbar-sub{font-size:10.5px;color:var(--text2);margin-top:2px;display:flex;align-items:center;gap:5px}
-.live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:dotPulse 2.2s ease-in-out infinite}
-@keyframes dotPulse{50%{opacity:.35}}
-.page-head{padding:22px 0 18px}
-.page-greeting{font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:1.6px;margin-bottom:6px}
-.page-title{font-size:40px;font-weight:800;letter-spacing:-1.6px;line-height:1.05}
-.page-title .acc{color:var(--lime)}
-.page-sub{font-size:13px;color:var(--text2);margin-top:10px;line-height:1.5}
-.steps-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:22px;margin-bottom:12px}
-.steps-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.step-item{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
-.step-dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:800;background:var(--card2);border:1.5px solid var(--border);color:var(--text3);transition:all .35s cubic-bezier(.34,1.56,.64,1)}
-.step-item.active .step-dot{background:var(--lime);border-color:var(--lime);color:var(--on-lime);box-shadow:0 0 20px var(--lime-glow);transform:scale(1.08)}
-.step-item.done .step-dot{background:var(--green);border-color:var(--green);color:#000}
-.step-label{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:1px}
-.step-item.active .step-label{color:var(--lime)}
-.step-item.done .step-label{color:var(--green)}
-.step-line{flex:1;height:2px;border-radius:2px;background:var(--border);margin:0 2px 18px;transition:background .4s}
-.step-line.done{background:var(--lime)}
-.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:22px;margin-bottom:12px;animation:cardIn .55s cubic-bezier(.16,1,.3,1) both}
-@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-.field-label{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px}
-.phone-row{display:flex;align-items:stretch;background:var(--card2);border:1px solid var(--border);border-radius:var(--pill);overflow:hidden;transition:border-color .25s,box-shadow .25s}
-.phone-row:focus-within{border-color:var(--lime);box-shadow:0 0 0 3px var(--lime-soft)}
-.phone-prefix{padding:14px 16px;font-size:14px;font-weight:800;color:var(--lime);background:var(--lime-soft);flex-shrink:0;border-right:1px solid var(--border)}
-.phone-input{flex:1;padding:14px 20px;font-size:15px;font-family:inherit;background:transparent;border:none;color:var(--text);outline:none;min-width:0;letter-spacing:.02em}
-.phone-input::placeholder{color:var(--text3);letter-spacing:normal}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100dvh;background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,'Segoe UI',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;letter-spacing:-.01em;overflow-x:hidden;position:relative;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 520px at 50% -12%, rgba(124,58,237,.42) 0%, rgba(124,58,237,0) 65%),
+    radial-gradient(600px 400px at 100% 100%, rgba(232,121,249,.12) 0%, rgba(232,121,249,0) 70%),
+    radial-gradient(500px 300px at 0% 60%, rgba(99,102,241,.10) 0%, rgba(99,102,241,0) 70%);
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);background-size:26px 26px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 70%);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 70%);
+}
+.shell{position:relative;z-index:1;min-height:100dvh;display:flex;flex-direction:column;max-width:480px;margin:0 auto;padding:0 18px}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:6px 0 8px}
+/* ── top row ── */
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0 4px}
+.ident{display:flex;align-items:center;gap:11px}
+.logo{width:38px;height:38px;border-radius:12px;overflow:hidden;border:1px solid var(--border2);box-shadow:0 0 0 3px rgba(168,85,247,.14), 0 8px 24px rgba(0,0,0,.5)}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.ident b{display:block;font-size:13px;font-weight:800;letter-spacing:.2px}
+.ident small{display:block;font-size:10.5px;color:var(--text2);margin-top:1px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--green);background:rgba(52,211,153,.10);border:1px solid rgba(52,211,153,.22);padding:5px 10px;border-radius:var(--pill)}
+.live i{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.25}}
+/* ── hero ── */
+.hero{padding:22px 2px 16px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--a2);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.eyebrow::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(168,85,247,.4),transparent)}
+h1{font-size:clamp(34px,9vw,44px);font-weight:900;letter-spacing:-1.8px;line-height:1.02}
+h1 .grad{background:linear-gradient(90deg,#e9d5ff,#c084fc,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:13.5px;color:var(--text2);margin-top:12px;line-height:1.55;max-width:340px}
+/* ── stepper ── */
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:0;margin:4px 0 16px}
+.step{display:flex;align-items:center;gap:8px}
+.dot{width:30px;height:30px;border-radius:11px;display:grid;place-items:center;background:var(--card2);border:1px solid var(--border);color:var(--text3);transition:all .35s cubic-bezier(.34,1.56,.64,1)}
+.dot svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.step.active .dot{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 18px var(--glow);transform:scale(1.08)}
+.step.done .dot{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.45);color:var(--green)}
+.step span{font-size:9.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--text2);transition:color .3s}
+.step.active span{color:#fff}
+.step.done span{color:var(--green)}
+.bar{flex:1;height:2px;margin:0 6px;min-width:10px;border-radius:2px;background:rgba(255,255,255,.07);overflow:hidden;position:relative}
+.bar::after{content:"";position:absolute;inset:0;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.bar.done::after{transform:scaleX(1)}
+/* ── card ── */
+.card{position:relative;background:linear-gradient(180deg,rgba(28,24,48,.86),rgba(14,12,26,.92));border:1px solid var(--border);border-radius:var(--r-lg);padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px)}
+.card + .card{margin-top:12px}
+.fld{display:block;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--text2);margin-bottom:9px}
+.phone-row{display:flex;align-items:center;background:#0d0b18;border:1px solid var(--border);border-radius:var(--pill);padding:4px;transition:border-color .25s,box-shadow .25s}
+.phone-row:focus-within{border-color:var(--a2);box-shadow:0 0 0 4px rgba(168,85,247,.16)}
+.cc{display:flex;align-items:center;gap:6px;padding:11px 13px;border-radius:var(--pill);background:linear-gradient(135deg,rgba(124,58,237,.35),rgba(192,132,252,.18));font-size:14px;font-weight:800;color:#e9d5ff;flex-shrink:0;font-variant-numeric:tabular-nums}
+.phone-row input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font:600 16px/1 'Inter',sans-serif;padding:12px 12px 12px 10px;letter-spacing:.4px;font-variant-numeric:tabular-nums}
+.phone-row input::placeholder{color:#a49ec4;font-weight:500;letter-spacing:.2px}
 .hint{font-size:11.5px;color:var(--text2);margin-top:10px;line-height:1.5}
-.btn{width:100%;margin-top:14px;padding:16px;border-radius:var(--pill);border:none;font-family:inherit;font-size:14px;font-weight:800;letter-spacing:.3px;cursor:pointer;background:var(--lime);color:var(--on-lime);box-shadow:0 8px 30px var(--lime-glow);transition:transform .12s ease,opacity .2s}
-.btn:active{transform:scale(.97)}
-.btn[disabled]{opacity:.55;cursor:wait}
-.btn-ghost{background:var(--card2);color:var(--text);border:1px solid var(--border2);box-shadow:none}
-.status{font-size:12.5px;color:var(--text2);margin-top:12px;min-height:18px;line-height:1.5}
+.btn{width:100%;margin-top:14px;padding:15px;border:0;border-radius:var(--pill);font:800 14px 'Inter',sans-serif;letter-spacing:.2px;color:#fff;cursor:pointer;background:var(--grad);box-shadow:0 10px 26px var(--glow), inset 0 1px 0 rgba(255,255,255,.25);transition:transform .12s ease, filter .2s, opacity .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.975)}
+.btn[disabled]{opacity:.55;cursor:wait;filter:saturate(.6)}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn.ghost{background:rgba(255,255,255,.05);border:1px solid var(--border2);box-shadow:none}
+.status{font-size:12.5px;color:var(--text2);margin-top:12px;min-height:18px;line-height:1.5;display:flex;align-items:center;gap:8px}
 .status.err{color:var(--red)}
-.code-hero{display:none;text-align:center;padding:8px 0 4px}
-.code-hero.show{display:block}
-.code-label{font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--text2);margin-bottom:14px}
-.code-digits{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
-.code-digit{width:36px;height:46px;border-radius:12px;background:var(--card2);border:1px solid var(--border2);display:grid;place-items:center;font-size:22px;font-weight:800;color:var(--lime);font-variant-numeric:tabular-nums;animation:digitIn .4s cubic-bezier(.34,1.56,.64,1) both}
-@keyframes digitIn{from{opacity:0;transform:translateY(8px) scale(.8)}to{opacity:1;transform:none}}
-.code-dash{color:var(--text3);font-size:20px;font-weight:800;padding:0 2px}
-.code-actions{display:flex;gap:10px;margin-top:16px}
-.code-actions .btn{margin-top:0}
-.code-steps-title{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--text2);margin:20px 0 10px}
-.code-steps{padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--text2);line-height:1.45}
-.code-steps span{color:var(--text);font-weight:700}
-.sessionbox{display:none;margin-top:6px}
-.sessionbox.show{display:block}
-.sessionbox textarea{width:100%;height:110px;resize:none;background:var(--card2);border:1px solid rgba(0,255,136,.4);border-radius:var(--r-sm);color:#bff5d8;font-size:11px;font-family:ui-monospace,Menlo,Consolas,monospace;padding:12px;word-break:break-all;outline:none}
-.sessionbox .ok{font-size:12px;color:var(--green);font-weight:700;margin:10px 0 0}
-.foot{font-size:11.5px;color:var(--text3);text-align:center;margin-top:22px;line-height:1.7}
-.foot a{color:var(--text2);text-decoration:none}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--lime);color:#fff;font-size:12.5px;font-weight:800;padding:10px 18px;border-radius:var(--pill);opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.16,1,.3,1);z-index:50}
+.spin{width:13px;height:13px;border:2px solid rgba(255,255,255,.2);border-top-color:var(--a2);border-radius:50%;animation:sp .8s linear infinite;flex-shrink:0}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* ── code view ── */
+.codewrap{display:none;text-align:center}
+.codewrap.show{display:block}
+.codelabel{font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--text2);margin-bottom:14px}
+.digits{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
+.digit{width:34px;height:46px;border-radius:11px;background:linear-gradient(180deg,#1b1730,#141126);border:1px solid rgba(192,132,252,.3);display:grid;place-items:center;font-size:21px;font-weight:800;color:#f3e8ff;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 6px 14px rgba(0,0,0,.35);animation:pop .35s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.85)}to{opacity:1;transform:none}}
+.dash{color:var(--text3);font-weight:800}
+.codesteps{margin-top:18px;text-align:left;display:flex;flex-direction:column;gap:9px}
+.codesteps div{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--text2)}
+.codesteps b{color:var(--text);font-weight:700}
+.codesteps em{width:22px;height:22px;border-radius:8px;background:rgba(168,85,247,.16);color:var(--a2);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;flex-shrink:0}
+/* ── session view ── */
+.sess{display:none}
+.sess.show{display:block}
+.sess textarea{width:100%;height:104px;resize:none;background:#0d0b18;border:1px solid rgba(52,211,153,.35);border-radius:var(--r-md);color:#a7f3d0;font:500 11px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;word-break:break-all;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.okline{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--green);margin:10px 0 0}
+.okline svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+/* ── perks ── */
+.perks{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.perk{display:flex;align-items:center;gap:11px;padding:11px 13px;border:1px solid var(--border);border-radius:var(--r-md);background:rgba(20,18,34,.5)}
+.perk em{width:32px;height:32px;border-radius:10px;background:rgba(168,85,247,.16);color:var(--a2);display:grid;place-items:center;flex-shrink:0}
+.perk em svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.perk b{display:block;font-size:12px;font-weight:800}
+.perk span{display:block;font-size:11px;color:var(--text2);margin-top:1px;line-height:1.4}
+/* ── footer ── */
+footer{padding:18px 0 20px;text-align:center;font-size:11px;color:var(--text3);line-height:1.8}
+footer a{color:#c9c3e4;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.18)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--grad);color:#fff;font-size:12.5px;font-weight:800;padding:11px 20px;border-radius:var(--pill);box-shadow:0 12px 30px var(--glow);opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.16,1,.3,1);z-index:60}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
-<div class="page">
-  <div class="topbar">
-    <div class="topbar-pill">
-      <div class="logo-wrap"><img src="/logo.jpg" alt="QUEEN AVAX" /></div>
-      <div class="topbar-info">
-        <div class="topbar-name">QUEEN AVAX</div>
-        <div class="topbar-sub"><span class="live-dot"></span> session generator · online</div>
+<div class="shell">
+  <header class="top">
+    <div class="ident">
+      <div class="logo"><img src="/logo.jpg" alt="QUEEN AVAX" /></div>
+      <div><b>QUEEN AVAX</b><small>Session generator</small></div>
+    </div>
+    <span class="live"><i></i>online</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">link your number</div>
+      <h1>Pair your<br/><span class="grad">WhatsApp.</span></h1>
+      <p>Three quick steps to a session ID — enter your number, type the code on your phone, copy your session.</p>
+    </section>
+
+    <div class="stepper">
+      <div class="step active" id="s1"><div class="dot"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><span>Number</span></div>
+      <div class="bar" id="b1"></div>
+      <div class="step" id="s2"><div class="dot"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3"/></svg></div><span>Code</span></div>
+      <div class="bar" id="b2"></div>
+      <div class="step" id="s3"><div class="dot"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div><span>Session</span></div>
+    </div>
+
+    <div class="card" id="formcard">
+      <div id="inputview">
+        <label class="fld" for="number">Your WhatsApp number</label>
+        <div class="phone-row">
+          <div class="cc">+</div>
+          <input id="number" type="tel" inputmode="numeric" autocomplete="off" placeholder="712 345 678" maxlength="16" />
+        </div>
+        <div class="hint">Country code first, digits only — e.g. 256 712 345 678.</div>
+        <button class="btn" id="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Get pairing code</button>
+        <div class="status" id="status"></div>
+      </div>
+
+      <div class="codewrap" id="codewrap">
+        <div class="codelabel">Your pairing code</div>
+        <div class="digits" id="digits"></div>
+        <div class="codesteps">
+          <div><em>1</em><span>Open <b>WhatsApp → Linked devices</b></span></div>
+          <div><em>2</em><span>Tap <b>Link with phone number</b></span></div>
+          <div><em>3</em><span>Type the code above — the session appears here</span></div>
+        </div>
+        <button class="btn ghost" id="copycode" style="margin-top:16px"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy code</button>
+        <div class="status" id="status2"></div>
+      </div>
+
+      <div class="sess" id="sessview">
+        <label class="fld" for="session">Your session ID</label>
+        <textarea id="session" readonly spellcheck="false"></textarea>
+        <div class="okline"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Session ready — keep it secret</div>
+        <button class="btn" id="copysession" style="margin-top:12px"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy session ID</button>
+        <div class="hint">Paste it into the <b>SESSION_ID</b> variable of your QUEEN AVAX deployment, then start the bot.</div>
       </div>
     </div>
+  <div class="perks">
+    <div class="perk"><em><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></em><div><b>Private</b><span>Session is returned only to you — no third-party storage.</span></div></div>
+    <div class="perk"><em><svg viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></em><div><b>Instant</b><span>Scan the code, the session appears in seconds.</span></div></div>
+    <div class="perk"><em><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></em><div><b>Auto-expiring</b><span>Unused sessions are wiped automatically after a few minutes.</span></div></div>
   </div>
+  </main>
 
-  <div class="page-head">
-    <div class="page-greeting">Welcome 👑</div>
-    <div class="page-title">Pair your<br/>WhatsApp<span class="acc">.</span></div>
-    <div class="page-sub">Link a new bot in three quick steps — enter your number, type the code on your phone, and copy your session ID.</div>
-  </div>
-
-  <div class="steps-card">
-    <div class="steps-row">
-      <div class="step-item active" id="s1"><div class="step-dot">1</div><div class="step-label">Number</div></div>
-      <div class="step-line" id="l1"></div>
-      <div class="step-item" id="s2"><div class="step-dot">2</div><div class="step-label">Code</div></div>
-      <div class="step-line" id="l2"></div>
-      <div class="step-item" id="s3"><div class="step-dot">3</div><div class="step-label">Session</div></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="field-label">Your WhatsApp number</div>
-    <div class="phone-row">
-      <div class="phone-prefix">+</div>
-      <input class="phone-input" id="number" type="tel" inputmode="numeric" autocomplete="off" placeholder="256701234567" maxlength="15" />
-    </div>
-    <div class="hint">Country code first, digits only — no spaces.</div>
-    <button class="btn" id="go">Get pairing code</button>
-    <div class="status" id="status"></div>
-
-    <div class="code-hero" id="codehero">
-      <div class="code-label">Your pairing code</div>
-      <div class="code-digits" id="digits"></div>
-      <div class="code-actions">
-        <button class="btn btn-ghost" id="copycode">Copy code</button>
-      </div>
-      <div class="code-steps-title">How to enter the code</div>
-      <ol class="code-steps">
-        <li>Open <span>WhatsApp → Linked devices</span></li>
-        <li>Tap <span>Link with phone number</span></li>
-        <li>Enter the code above — your session appears here automatically</li>
-      </ol>
-    </div>
-  </div>
-
-  <div class="card sessionbox" id="sessioncard">
-    <div class="field-label">Your session ID</div>
-    <textarea id="session" readonly spellcheck="false"></textarea>
-    <div class="ok" id="okmsg">Session ready — keep it secret 🤫</div>
-    <button class="btn" id="copysession">Copy session ID</button>
-    <div class="hint">Paste it into the <b>SESSION_ID</b> variable of your QUEEN AVAX deployment, then start the bot.</div>
-  </div>
-
-  <div class="foot">👑 QUEEN AVAX · <a href="https://github.com/VYLUXTECH/QUEEN-AVAX">github.com/VYLUXTECH/QUEEN-AVAX</a><br/>Never share your session ID with anyone.</div>
+  <footer>QUEEN AVAX · <a href="https://github.com/VYLUXTECH/QUEEN-AVAX">github.com/VYLUXTECH/QUEEN-AVAX</a><br/>Never share your session ID with anyone.</footer>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
 const $ = (id) => document.getElementById(id);
-let pollTimer = null, sid = null;
+let pollTimer = null;
 
-function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 1800); }
-function setStatus(t, err) { const s = $('status'); s.textContent = t || ''; s.className = 'status' + (err ? ' err' : ''); }
-function setStep(n) {
-  [1,2,3].forEach((k) => {
-    const el = $('s' + k);
-    el.className = 'step-item' + (k === n ? ' active' : k < n ? ' done' : '');
-  });
-  $('l1').className = 'step-line' + (n > 1 ? ' done' : '');
-  $('l2').className = 'step-line' + (n > 2 ? ' done' : '');
+function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),1700); }
+function setStatus(id,t,err,spin){ const s=$(id); s.className='status'+(err?' err':''); s.innerHTML=''; if(spin){const sp=document.createElement('span');sp.className='spin';s.appendChild(sp);} if(t) s.appendChild(document.createTextNode(t)); }
+function setStep(n){
+  [1,2,3].forEach(k=>{ $(('s'+k)).className='step'+(k===n?' active':k<n?' done':''); });
+  $('b1').className='bar'+(n>1?' done':''); $('b2').className='bar'+(n>2?' done':'');
 }
-async function copy(text, msg) {
-  try { await navigator.clipboard.writeText(text); } catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
-  toast(msg || 'Copied ✓');
+async function copy(text,msg){
+  try{ await navigator.clipboard.writeText(text); }catch{ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  toast(msg||'Copied ✓');
 }
-function showDigits(code) {
-  const d = $('digits'); d.innerHTML = '';
-  String(code).split('').forEach((ch, i) => {
-    const el = document.createElement('div');
-    if (ch === '-') el.className = 'code-dash', el.textContent = '—';
-    else el.className = 'code-digit', el.textContent = ch;
-    el.style.animationDelay = (i * 0.05) + 's';
+function showDigits(code){
+  const d=$('digits'); d.innerHTML='';
+  String(code).split('').forEach((ch,i)=>{
+    const el=document.createElement('div');
+    if(ch==='-'){ el.className='dash'; el.textContent='–'; }
+    else { el.className='digit'; el.textContent=ch; }
+    el.style.animationDelay=(i*0.045)+'s';
     d.appendChild(el);
   });
 }
+function fmtInput(v){
+  const d=String(v).replace(/\D/g,'').slice(0,15);
+  return d.replace(/(\d{3})(?=\d)/g,'$1 ').trim();
+}
+$('number').addEventListener('input',(e)=>{ const p=e.target.selectionStart===e.target.value.length; e.target.value=fmtInput(e.target.value); if(p) e.target.setSelectionRange(e.target.value.length,e.target.value.length); });
 
-async function start() {
+async function start(){
   clearInterval(pollTimer);
-  $('codehero').classList.remove('show');
-  $('sessioncard').classList.remove('show');
-  const num = ($('number').value || '').replace(/[^0-9]/g, '');
-  if (!num || num.length < 7) return setStatus('Enter your number with country code, e.g. 256701234567', true);
-  $('go').disabled = true;
-  setStatus('Requesting pairing code…');
-  try {
-    const r = await fetch('/api/pair', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ number: num }) });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok || j.error) { setStatus(j.error || 'Could not get a pairing code — try again', true); return; }
-    sid = j.sid;
-    showDigits(j.code);
-    $('codehero').classList.add('show');
-    setStep(2);
-    setStatus('Enter the code on your phone — waiting for you…');
-    poll(sid);
-  } catch (e) {
-    setStatus('Network error — try again', true);
-  } finally {
-    $('go').disabled = false;
-  }
+  $('codewrap').classList.remove('show'); $('sessview').classList.remove('show');
+  const num=($('number').value||'').replace(/\D/g,'');
+  if(!num||num.length<7) return setStatus('status','Enter your number with country code, e.g. 256 712 345 678',true);
+  $('go').disabled=true; setStatus('status','Requesting pairing code…',false,true);
+  try{
+    const r=await fetch('/api/pair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({number:num})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.error){ setStatus('status',j.error||'Could not get a pairing code — try again',true); return; }
+    $('inputview').style.display='none';
+    showDigits(j.code); $('codewrap').classList.add('show'); setStep(2);
+    setStatus('status2','Enter the code on your phone — waiting for you…',false,true);
+    poll(j.sid);
+  }catch(e){ setStatus('status','Network error — try again',true); }
+  finally{ $('go').disabled=false; }
 }
-
-function poll(id) {
-  let tries = 0;
-  pollTimer = setInterval(async () => {
-    if (++tries > 120) { clearInterval(pollTimer); setStatus('Pairing timed out — request a new code', true); setStep(1); return; }
-    try {
-      const r = await fetch('/api/session/' + encodeURIComponent(id));
-      const j = await r.json();
-      if (j.status === 'ready' && j.session) {
+function poll(sid){
+  let tries=0;
+  pollTimer=setInterval(async()=>{
+    if(++tries>120){ clearInterval(pollTimer); setStatus('status2','Pairing timed out — request a new code',true); setStep(1); return; }
+    try{
+      const r=await fetch('/api/session/'+encodeURIComponent(sid));
+      const j=await r.json();
+      if(j.status==='ready'&&j.session){
         clearInterval(pollTimer);
-        $('session').value = j.session;
-        $('sessioncard').classList.add('show');
-        $('codehero').classList.remove('show');
-        setStep(3);
-        setStatus('Paired! Copy your session ID below.');
-      } else if (j.status === 'error' || j.status === 'expired') {
-        clearInterval(pollTimer);
-        setStatus(j.error || 'Pairing expired — try again', true);
-        setStep(1);
+        $('session').value=j.session;
+        $('codewrap').classList.remove('show'); $('sessview').classList.add('show');
+        setStep(3); toast('Paired ✓');
+      } else if(j.status==='error'||j.status==='expired'){
+        clearInterval(pollTimer); setStatus('status2',j.error||'Pairing expired — try again',true); setStep(1);
       }
-    } catch (e) {}
-  }, 2500);
+    }catch(e){}
+  },2500);
 }
-
-$('go').addEventListener('click', start);
-$('number').addEventListener('keydown', (e) => { if (e.key === 'Enter') start(); });
-$('copycode').addEventListener('click', () => copy(($('digits').innerText || '').replace(/[^0-9A-Za-z]/g, ''), 'Code copied ✓'));
-$('copysession').addEventListener('click', () => copy($('session').value, 'Session copied ✓'));
+$('go').addEventListener('click',start);
+$('number').addEventListener('keydown',(e)=>{ if(e.key==='Enter') start(); });
+$('copycode').addEventListener('click',()=>copy(($('digits').innerText||'').replace(/[^0-9A-Za-z]/g,''),'Code copied ✓'));
+$('copysession').addEventListener('click',()=>copy($('session').value,'Session copied ✓'));
 </script>
 </body>
 </html>
